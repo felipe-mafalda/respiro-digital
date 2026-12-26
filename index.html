@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pausas curtas de respiração e meditação para quem passa muito tempo no celular.">
+  <meta name="theme-color" content="#123c3a">
+  <title>Respiro Digital</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <span class="marca">Respiro Digital</span>
+    <button id="btn-letra" class="botao-topo" type="button" aria-pressed="false">Letra maior</button>
+  </header>
+
+  <p id="aviso-teste" class="aviso-teste" hidden>Modo de teste: os acessos ainda não estão sendo registrados.</p>
+
+  <main>
+    <!-- TELA 1: entrada com nome e autorização -->
+    <section id="tela-entrada" class="tela">
+      <h1 tabindex="-1">Uma pausa curta, longe das notificações</h1>
+      <p>Escolha um exercício de respiração ou meditação de poucos minutos. Não precisa instalar nada.</p>
+      <form id="form-entrada">
+        <label for="nome">Seu primeiro nome</label>
+        <input id="nome" type="text" maxlength="40" autocomplete="given-name" required>
+        <label class="autoriza">
+          <input id="autoriza" type="checkbox" required>
+          <span>Autorizo registrar meu primeiro nome, as atividades que eu usar e os horários, para um trabalho da faculdade.</span>
+        </label>
+        <button class="botao" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <!-- TELA 2: menu -->
+    <section id="tela-inicio" class="tela" hidden>
+      <h1 tabindex="-1">Olá, <span id="saudacao"></span></h1>
+      <p>O que você quer fazer agora?</p>
+      <nav class="menu" aria-label="Atividades">
+        <button type="button" data-ir="respirar"><strong>Respirar</strong><span>De 1 a 3 minutos</span></button>
+        <button type="button" data-ir="meditar"><strong>Meditar</strong><span>3 ou 5 minutos</span></button>
+        <button type="button" data-ir="lembrete"><strong>Lembrar de pausar</strong><span>Aviso depois de um tempo</span></button>
+        <button type="button" data-ir="dicas"><strong>Usar melhor o celular</strong><span>5 dicas rápidas</span></button>
+      </nav>
+      <p id="estado-lembrete" class="estado" hidden></p>
+    </section>
+
+    <!-- TELA 3: escolha do tempo de respiração -->
+    <section id="tela-respirar" class="tela" hidden>
+      <h1 tabindex="-1">Respirar</h1>
+      <p>Inspire por 4 segundos e solte o ar por 6. Acompanhe o círculo, sem forçar.</p>
+      <p class="cuidado">Se sentir tontura ou desconforto, pare e volte a respirar normalmente.</p>
+      <div class="tempos" role="group" aria-label="Duração da respiração">
+        <button type="button" data-respirar="1">1 minuto</button>
+        <button type="button" data-respirar="2">2 minutos</button>
+        <button type="button" data-respirar="3">3 minutos</button>
+      </div>
+      <button type="button" class="voltar" data-ir="inicio">Voltar</button>
+    </section>
+
+    <!-- TELA 4: escolha do tempo de meditação -->
+    <section id="tela-meditar" class="tela" hidden>
+      <h1 tabindex="-1">Meditar</h1>
+      <p>Sente-se de um jeito confortável. As orientações aparecem na tela e também podem ser lidas em voz alta.</p>
+      <label class="autoriza"><input id="usar-voz" type="checkbox" checked><span>Ler as orientações em voz alta</span></label>
+      <div class="tempos" role="group" aria-label="Duração da meditação">
+        <button type="button" data-meditar="3">3 minutos</button>
+        <button type="button" data-meditar="5">5 minutos</button>
+      </div>
+      <button type="button" class="voltar" data-ir="inicio">Voltar</button>
+    </section>
+
+    <!-- TELA 5: exercício em andamento (respiração ou meditação) -->
+    <section id="tela-exercicio" class="tela exercicio" hidden>
+      <h1 tabindex="-1" id="titulo-exercicio">Respirar</h1>
+      <div class="palco" aria-hidden="true"><div id="circulo" class="circulo"></div><span id="contagem"></span></div>
+      <p id="orientacao" class="orientacao" aria-live="polite"></p>
+      <p class="restante">Faltam <span id="restante"></span></p>
+      <button type="button" class="botao claro" id="btn-parar">Parar</button>
+    </section>
+
+    <!-- TELA 6: lembrete de pausa -->
+    <section id="tela-lembrete" class="tela" hidden>
+      <h1 tabindex="-1">Lembrar de pausar</h1>
+      <p>Avisamos quando for hora de descansar os olhos. Deixe esta página aberta: com a tela bloqueada, o aviso só aparece quando você voltar.</p>
+      <div class="tempos" role="group" aria-label="Tempo até o lembrete">
+        <button type="button" data-lembrete="15">15 minutos</button>
+        <button type="button" data-lembrete="30">30 minutos</button>
+        <button type="button" data-lembrete="45">45 minutos</button>
+      </div>
+      <button type="button" class="voltar" data-ir="inicio">Voltar</button>
+    </section>
+
+    <!-- TELA 7: dicas -->
+    <section id="tela-dicas" class="tela" hidden>
+      <h1 tabindex="-1">Usar melhor o celular</h1>
+      <ul class="dicas">
+        <li><strong>Desligue o que não é urgente.</strong> Deixe avisos só de pessoas e de compromissos.</li>
+        <li><strong>Tire as redes sociais da tela inicial.</strong> Abrir passa a ser uma escolha, não um reflexo.</li>
+        <li><strong>Combine horários.</strong> Olhe as mensagens em momentos definidos, não a cada toque.</li>
+        <li><strong>Faça uma refeição por dia sem tela.</strong></li>
+        <li><strong>Deixe o celular longe da cama.</strong> Se precisar, use outro despertador.</li>
+      </ul>
+      <p class="cuidado">Este aplicativo apoia pausas do dia a dia e não substitui atendimento de saúde. Se o estresse estiver pesado, procure um profissional. O CVV oferece apoio emocional pelo telefone 188.</p>
+      <button type="button" class="voltar" data-ir="inicio">Voltar</button>
+    </section>
+
+    <!-- TELA 8: fim do exercício e convite para o formulário -->
+    <section id="tela-fim" class="tela" hidden>
+      <h1 tabindex="-1">Pausa concluída</h1>
+      <p>Obrigado por testar. Conte em 1 minuto o que achou: suas respostas ajudam a melhorar o aplicativo.</p>
+      <a id="link-form" class="botao" target="_blank" rel="noopener">Responder ao formulário</a>
+      <button type="button" class="voltar" data-ir="inicio">Voltar ao início</button>
+    </section>
+  </main>
+
+  <div id="alerta-pausa" class="alerta" role="alertdialog" aria-modal="true" aria-labelledby="alerta-titulo" hidden>
+    <div>
+      <h2 id="alerta-titulo">Hora de uma pausa</h2>
+      <p>Que tal respirar por 1 minuto?</p>
+      <button type="button" class="botao" id="alerta-respirar">Respirar agora</button>
+      <button type="button" class="voltar" id="alerta-fechar">Agora não</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
